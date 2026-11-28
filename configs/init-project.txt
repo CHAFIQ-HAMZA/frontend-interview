@@ -1,0 +1,19 @@
+# 1. Clean up files from the partial install
+rm -rf node_modules package.json package-lock.json
+
+# 2. Scaffold into a temporary folder
+npm create vite@latest temp-app -- --template react-ts --no-interactive
+
+# 3. Move all generated files (including hidden ones like .gitignore) to the root
+cp -rn temp-app/. .
+rm -rf temp-app
+
+# 4. Install dependencies and testing libraries
+npm install
+npm install -D vitest jsdom @testing-library/react @testing-library/dom @testing-library/user-event @testing-library/jest-dom
+
+# 5. Configure package.json scripts
+npm pkg set "scripts.test=vitest run" "scripts.test:watch=vitest" "scripts.typecheck=tsc -b"
+
+# 6. Start the dev server
+npm run dev
