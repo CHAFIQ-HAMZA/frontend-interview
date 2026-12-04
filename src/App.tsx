@@ -1,22 +1,18 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { Link, Outlet } from 'react-router'
 import './App.css'
-import { PaginatedProductListing } from './pages/PaginatedProductListing/PaginatedProductListing'
-
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      <section id="center">
-        <PaginatedProductListing></PaginatedProductListing>
-      </section>
+      <nav>
+        <Link to="/">Main</Link> |{' '}
+        <Link to="/home">Home</Link> |{' '}
+        <Link to="/about">About</Link>
+      </nav>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <main>
+        <Outlet />
+      </main>
     </>
   )
 }
